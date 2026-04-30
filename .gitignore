@@ -1,0 +1,43 @@
+# ─── Build output ───────────────────────────────────────────────
+build/bin/
+dist/
+*.exe
+*.test
+coverage.out
+*.coverprofile
+
+# ─── Frontend ───────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/wailsjs/
+
+# ─── IDE / editor ───────────────────────────────────────────────
+.idea/
+.vscode/
+*.code-workspace
+
+# ─── OS noise ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Local environment ──────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Logs / temp ────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ─── Claude Code workspace (internal — not for distribution) ────
+CLAUDE.md
+.claude/
+memory/
+
+# ─── Local development screenshots / scratch ────────────────────
+screen-*.png
+screen-*.jpg
+scratch/

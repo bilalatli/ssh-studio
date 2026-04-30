@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="sshGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="wsmGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"  stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="96" ry="96" fill="url(#bg)"/>
+
+  <rect x="56" y="56" width="400" height="400" rx="72" ry="72"
+        fill="none" stroke="#334155" stroke-width="4"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+     font-weight="800"
+     text-anchor="middle"
+     letter-spacing="6">
+    <text x="256" y="232"
+          font-size="140"
+          fill="url(#sshGrad)">SSH</text>
+
+    <line x1="136" y1="262" x2="376" y2="262"
+          stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+
+    <text x="256" y="400"
+          font-size="100"
+          fill="url(#wsmGrad)">Studio</text>
+  </g>
+</svg>
