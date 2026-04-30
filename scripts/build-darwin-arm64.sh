@@ -9,9 +9,16 @@ cd "$(dirname "$0")/.."
 OUT_DIR="dist/darwin-arm64"
 mkdir -p "$OUT_DIR"
 
+# Manual cleanup (mirrors Windows script) — `wails build -clean` has been
+# unreliable on locked filesystems; doing it ourselves keeps behavior uniform.
+for i in 1 2 3 4 5; do
+  rm -rf build/bin 2>/dev/null && break
+  echo "build/bin locked, retry $i/5 ..."
+  sleep 2
+done
+
 echo "Building darwin/arm64 with Wails ..."
 wails build \
-  -clean \
   -platform darwin/arm64 \
   -ldflags="-s -w"
 

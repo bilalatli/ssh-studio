@@ -9,9 +9,17 @@ cd "$(dirname "$0")/.."
 OUT_DIR="dist/windows-x64"
 mkdir -p "$OUT_DIR"
 
+# Wails' own `-clean` flag races with Windows file locks (Defender / Explorer
+# preview / antivirus) and fails with `unlinkat ... build\bin: ... used by
+# another process`. Do the cleanup ourselves with retries instead.
+for i in 1 2 3 4 5; do
+  rm -rf build/bin 2>/dev/null && break
+  echo "build/bin locked, retry $i/5 ..."
+  sleep 2
+done
+
 echo "Building windows/amd64 with Wails ..."
 wails build \
-  -clean \
   -platform windows/amd64 \
   -ldflags="-s -w" \
   -webview2 embed
